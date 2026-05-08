@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sales Club CRM</title>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#090C14;--bg2:#0F1422;--bg3:#151B2E;--bg4:#1C2338;
+  --border:#232B42;--border2:#2D3752;
+  --text:#EDF0F7;--text2:#8891AC;--text3:#4A5270;
+  --purple:#8B7FF5;--purple2:#7066E0;--purple3:#1E1A45;--purple4:#2A2560;
+  --green:#1FC87A;--green2:#17A362;--green-bg:#0A2018;
+  --red:#E8514F;--red2:#C43E3D;--red-bg:#2A1010;
+  --orange:#F5A623;--orange-bg:#2A1E08;
+  --blue:#4B9EF5;--blue-bg:#0D1E35;
+  --cyan:#22D3EE;--cyan-bg:#042028;
+  --gold:#F0C040;--gold-bg:#251E08;
+  --radius:10px;--radius-lg:14px;
+  --shadow:0 8px 32px rgba(0,0,0,.6);
+  --glow:0 0 20px rgba(139,127,245,.15);
+}
+body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--text);font-size:13px;overflow:hidden;height:100vh}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:var(--bg)}
+::-webkit-scrollbar-thumb{background:var(--border2);border-radius:2px}
+::-webkit-scrollbar-thumb:hover{background:var(--purple3)}
+
+/* LOGIN */
+#login-screen{display:flex;align-items:center;justify-content:center;height:100vh;background:radial-gradient(ellipse at 50% 0%,#1a155a 0%,var(--bg) 65%)}
+.login-box{background:var(--bg2);border:1px solid var(--border2);border-radius:20px;padding:44px 40px;width:380px;box-shadow:var(--shadow),var(--glow)}
+.login-logo{text-align:center;margin-bottom:32px}
+.login-logo-mark{width:52px;height:52px;background:linear-gradient(135deg,var(--purple),var(--purple2));border-radius:14px;display:inline-flex;align-items:center;justify-content:center;font-size:22px;margin-bottom:14px;box-shadow:0 4px 16px rgba(139,127,245,.4)}
+.login-logo h1{font-size:20px;font-weight:700;color:var(--text);letter-spacing:.5px}
+.login-logo p{font-size:11px;color:var(--text3);margin-top:4px;letter-spacing:.04em;text-transform:uppercase}
+.login-box label{font-size:10px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.08em;display:block;margin-bottom:6px}
+.login-box input{width:100%;padding:11px 14px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:13px;margin-bottom:16px;outline:none;transition:border .2s,box-shadow .2s;font-family:inherit}
+.login-box input:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(139,127,245,.15)}
+.login-error{color:var(--red);font-size:12px;margin-bottom:12px;display:none;padding:8px 12px;background:var(--red-bg);border-radius:8px;border:1px solid var(--red2)}
+.btn-login{width:100%;padding:12px;background:linear-gradient(135deg,var(--purple),var(--purple2));border:none;border-radius:10px;color:#fff;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .2s,transform .1s;letter-spacing:.02em;font-family:inherit}
+.btn-login:hover{opacity:.9}
+.btn-login:active{transform:scale(.98)}
+.role-tabs{display:flex;gap:8px;margin-bottom:24px;background:var(--bg3);border:1px solid var(--border);border-radius:12px;padding:4px}
+.role-tab{flex:1;padding:8px;border-radius:8px;cursor:pointer;text-align:center;font-size:12px;color:var(--text2);transition:all .2s;font-weight:500;border:none;background:transparent;font-family:inherit}
+.role-tab.active{background:var(--purple3);border:1px solid var(--purple);color:var(--purple);font-weight:600}
+
+/* APP LAYOUT */
+#app{display:none;height:100vh;flex-direction:column}
+.topnav{height:54px;background:var(--bg2);border-bottom:1px solid var(--border);display:flex;align-items:center;padding:0 20px;gap:4px;flex-shrink:0}
+.topnav-logo{display:flex;align-items:center;gap:10px;margin-right:12px;flex-shrink:0}
+.topnav-logo-mark{width:30px;height:30px;background:linear-gradient(135deg,var(--purple),var(--purple2));border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:13px}
+.topnav-logo span{font-weight:700;font-size:14px;color:var(--text);letter-spacing:.3px}
+.topnav-links{display:flex;gap:2px;flex:1}
+.nav-btn{padding:7px 13px;border-radius:8px;border:none;background:transparent;color:var(--text2);font-size:12px;cursor:pointer;display:flex;align-items:center;gap:6px;transition:all .2s;font-weight:500;font-family:inherit;white-space:nowrap}
+.nav-btn:hover{background:var(--bg3);color:var(--text)}
+.nav-btn.active{background:var(--purple3);color:var(--purple)}
+.nav-btn i{font-size:13px}
+.topnav-right{display:flex;align-items:center;gap:10px;margin-left:auto}
+.user-chip{display:flex;align-items:center;gap:8px;padding:5px 12px 5px 6px;background:var(--bg3);border:1px solid var(--border);border-radius:10px;font-size:12px}
+.user-avatar{width:28px;height:28px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700}
+.badge-role{padding:2px 8px;border-radius:999px;font-size:10px;font-weight:600;letter-spacing:.03em}
+.badge-admin{background:#251838;color:#C084FC;border:1px solid #4B2A7A}
+.badge-member{background:#0D1E35;color:#60A5FA;border:1px solid #1A3A6A}
+.btn-logout{padding:6px 12px;background:transparent;border:1px solid var(--border);border-radius:8px;color:var(--text2);cursor:pointer;font-size:11px;font-family:inherit;transition:all .2s}
+.btn-logout:hover{border-color:var(--red);color:var(--red);background:var(--red-bg)}
+
+/* PAGE */
+.page{display:none;flex:1;overflow:hidden;flex-direction:column}
+.page.active{display:flex}
+.page-header{padding:12px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:12px;flex-shrink:0;background:var(--bg2)}
+.page-header h2{font-size:14px;font-weight:600;flex:1}
+.search-wrap{position:relative}
+.search-wrap input{padding:7px 10px 7px 32px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:12px;width:220px;outline:none;font-family:inherit;transition:border .2s}
+.search-wrap input:focus{border-color:var(--purple)}
+.search-wrap i{position:absolute;left:10px;top:50%;transform:translateY(-50%);color:var(--text3);font-size:12px}
+.btn{padding:7px 13px;border:1px solid var(--border);border-radius:8px;background:transparent;color:var(--text);cursor:pointer;font-size:12px;display:inline-flex;align-items:center;gap:6px;font-weight:500;transition:all .15s;white-space:nowrap;font-family:inherit}
+.btn:hover{background:var(--bg3);border-color:var(--border2)}
+.btn-primary{background:var(--purple);border-color:var(--purple);color:#fff}
+.btn-primary:hover{background:var(--purple2);border-color:var(--purple2)}
+.btn-success{background:var(--green2);border-color:var(--green2);color:#fff}
+.btn-success:hover{background:var(--green);border-color:var(--green)}
+.btn-danger{border-color:var(--red);color:var(--red)}
+.btn-danger:hover{background:var(--red-bg)}
+.btn-sm{padding:4px 8px;font-size:11px}
+.btn-icon{padding:5px 8px;border-radius:7px}
+
+/* STATS */
+.stats-row{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;padding:12px 20px;flex-shrink:0;border-bottom:1px solid var(--border)}
+.stat-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:12px 14px;position:relative;overflow:hidden}
+.stat-card::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;border-radius:2px 2px 0 0}
+.sc-purple::after{background:var(--purple)}.sc-blue::after{background:var(--blue)}
+.sc-orange::after{background:var(--orange)}.sc-red::after{background:var(--red)}
+.sc-green::after{background:var(--green)}.sc-cyan::after{background:var(--cyan)}
+.sc-gold::after{background:var(--gold)}
+.stat-label{font-size:10px;color:var(--text3);margin-bottom:6px;text-transform:uppercase;letter-spacing:.06em;font-weight:600}
+.stat-val{font-size:22px;font-weight:700;line-height:1}
+.stat-sub{font-size:10px;color:var(--text3);margin-top:3px}
+
+/* FILTERS */
+.filters-bar{padding:8px 20px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex-shrink:0;background:var(--bg)}
+.chip{padding:4px 12px;border-radius:999px;font-size:11px;cursor:pointer;border:1px solid var(--border);background:transparent;color:var(--text2);font-weight:500;transition:all .15s;font-family:inherit}
+.chip:hover{border-color:var(--purple);color:var(--purple)}
+.chip.active{background:var(--purple3);border-color:var(--purple);color:var(--purple)}
+.flt-sel{padding:5px 9px;background:var(--bg3);border:1px solid var(--border);border-radius:8px;color:var(--text);font-size:11px;outline:none;font-family:inherit}
+.flt-sel:focus{border-color:var(--purple)}
+.view-tog{display:flex;border:1px solid var(--border);border-radius:8px;overflow:hidden}
+.vtb{padding:5px 10px;border:none;background:transparent;cursor:pointer;color:var(--text2);font-size:13px;transition:all .15s}
+.vtb.active{background:var(--bg3);color:var(--purple)}
+
+/* TABLE */
+.table-wrap{flex:1;overflow:auto}
+table{width:100%;border-collapse:collapse;font-size:12px;min-width:1400px}
+thead th{background:var(--bg2);padding:9px 12px;text-align:left;font-weight:600;font-size:10px;color:var(--text3);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:2;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;cursor:pointer;user-select:none}
+thead th:hover{color:var(--text2)}
+tbody tr{border-bottom:1px solid var(--border);transition:background .1s}
+tbody tr:hover{background:var(--bg2)}
+tbody td{padding:8px 12px;vertical-align:middle;white-space:nowrap}
+.avatar{width:30px;height:30px;border-radius:8px;font-size:10px;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.pill{padding:3px 9px;border-radius:999px;font-size:10px;font-weight:600;display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
+.dot{width:6px;height:6px;border-radius:50%;display:inline-block;flex-shrink:0}
+.p-frio{background:#0D1E35;color:#60A5FA;border:1px solid #1A3A6A}.dot-frio{background:#4B9EF5}
+.p-morno{background:var(--orange-bg);color:#FCD34D;border:1px solid #4A3010}.dot-morno{background:var(--orange)}
+.p-quente{background:var(--red-bg);color:#FCA5A5;border:1px solid #4A1818}.dot-quente{background:var(--red)}
+.p-convertido{background:var(--green-bg);color:#86EFAC;border:1px solid #0F3A22}.dot-conv{background:var(--green)}
+.p-perdido{background:#1A1C24;color:#94A3B8;border:1px solid #2A2E3A}.dot-perdido{background:#64748B}
+.p-negociando{background:#251E08;color:#F0C040;border:1px solid #4A3A10}.dot-neg{background:var(--gold)}
+.tag{font-size:10px;padding:2px 8px;border-radius:5px;background:var(--bg3);border:1px solid var(--border);color:var(--text2)}
+.sim-badge{display:inline-flex;align-items:center;gap:3px;font-size:10px;font-weight:600}
+.sim-s{color:var(--green)}.sim-n{color:var(--text3)}
+
+/* KANBAN */
+.kanban{display:flex;gap:12px;padding:14px 20px;flex:1;overflow-x:auto;align-items:flex-start}
+.k-col{min-width:190px;width:190px;background:var(--bg2);border-radius:12px;overflow:hidden;flex-shrink:0;border:1px solid var(--border)}
+.k-head{padding:10px 12px;font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--border)}
+.k-cnt{font-size:10px;padding:2px 8px;border-radius:999px;font-weight:700}
+.k-body{padding:8px;display:flex;flex-direction:column;gap:7px;min-height:100px;max-height:calc(100vh - 280px);overflow-y:auto}
+.k-card{background:var(--bg3);border:1px solid var(--border);border-radius:9px;padding:10px 11px;cursor:pointer;transition:all .15s}
+.k-card:hover{border-color:var(--purple);transform:translateY(-1px)}
+.k-card-name{font-size:12px;font-weight:600;margin-bottom:5px}
+.k-card-meta{font-size:10px;color:var(--text2);display:flex;align-items:center;gap:5px;margin-top:3px}
+
+/* NEGOCIAÇÕES TABLE */
+.neg-table-wrap{flex:1;overflow:auto}
+.neg-table{width:100%;border-collapse:collapse;font-size:12px;min-width:1200px}
+.neg-table thead th{background:var(--bg2);padding:9px 12px;text-align:left;font-weight:600;font-size:10px;color:var(--text3);border-bottom:1px solid var(--border);position:sticky;top:0;z-index:2;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap}
+.neg-table tbody tr{border-bottom:1px solid var(--border);transition:background .1s}
+.neg-table tbody tr:hover{background:var(--bg2)}
+.neg-table tbody td{padding:9px 12px;vertical-align:middle}
+.neg-stats{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;padding:12px 20px;flex-shrink:0;border-bottom:1px solid var(--border)}
+.priority-high{color:var(--red)}
+.priority-med{color:var(--orange)}
+.priority-low{color:var(--green)}
+
+/* MODAL */
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,.72);z-index:200;display:none;align-items:center;justify-content:center;backdrop-filter:blur(4px)}
+.overlay.open{display:flex}
+.modal{background:var(--bg2);border:1px solid var(--border2);border-radius:18px;width:720px;max-width:95vw;max-height:90vh;overflow-y:auto;box-shadow:var(--shadow)}
+.modal-head{padding:18px 22px;border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--bg2);z-index:1}
+.modal-head h3{font-size:15px;font-weight:600}
+.modal-body{padding:22px;display:flex;flex-direction:column;gap:16px}
+.modal-foot{padding:14px 22px;border-top:1px solid var(--border);display:flex;justify-content:flex-end;gap:8px;position:sticky;bottom:0;background:var(--bg2)}
+.field-row{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.field-row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px}
+.field-row4{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px}
+.field-group{display:flex;flex-direction:column;gap:5px}
+.field-group label{font-size:10px;color:var(--text2);font-weight:600;text-transform:uppercase;letter-spacing:.07em}
+.field-group input,.field-group select,.field-group textarea{padding:9px 11px;background:var(--bg3);border:1px solid var(--border);border-radius:9px;color:var(--text);font-size:13px;outline:none;transition:border .2s,box-shadow .2s;font-family:inherit}
+.field-group input:focus,.field-group select:focus,.field-group textarea:focus{border-color:var(--purple);box-shadow:0 0 0 2px rgba(139,127,245,.12)}
+.field-group textarea{resize:vertical;min-height:70px}
+.section-title{font-size:10px;font-weight:700;color:var(--purple);text-transform:uppercase;letter-spacing:.08em;padding-bottom:8px;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px}
+
+/* BI DASHBOARD */
+.bi-scroll{flex:1;overflow:auto}
+.bi-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:16px 20px}
+.bi-card{background:var(--bg2);border:1px solid var(--border);border-radius:14px;padding:18px}
+.bi-card.full{grid-column:1/-1}
+.bi-card.third{grid-column:span 1}
+.bi-title{font-size:11px;font-weight:700;color:var(--text2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:14px;display:flex;align-items:center;gap:8px}
+.bi-title i{color:var(--purple);font-size:14px}
+.bar-wrap{display:flex;flex-direction:column;gap:9px}
+.bar-row{display:flex;align-items:center;gap:8px;font-size:11px}
+.bar-label{width:120px;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;flex-shrink:0}
+.bar-track{flex:1;height:7px;background:var(--bg3);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;border-radius:4px}
+.bar-val{width:30px;text-align:right;color:var(--text);font-weight:600}
+.kpi-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:14px}
+.kpi-box{background:var(--bg3);border:1px solid var(--border);border-radius:10px;padding:14px;text-align:center}
+.kpi-val{font-size:22px;font-weight:700;margin-bottom:3px}
+.kpi-lbl{font-size:10px;color:var(--text2);text-transform:uppercase;letter-spacing:.05em}
+.geo-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.geo-cell{background:var(--bg3);border-radius:8px;padding:10px;text-align:center;font-size:10px;border:1px solid var(--border)}
+.geo-val{font-size:16px;font-weight:700;display:block;margin-top:3px}
+.sdr-row{display:flex;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid var(--border);font-size:12px}
+.sdr-pos{width:22px;color:var(--text3);font-weight:700;text-align:center}
+.sdr-name{flex:1;font-weight:500}
+.sdr-badge{padding:2px 8px;border-radius:999px;font-size:10px;font-weight:600}
+.trend-wrap{display:flex;gap:4px;align-items:flex-end;height:56px;margin:8px 0}
+.trend-bar{flex:1;border-radius:3px 3px 0 0;background:var(--purple3);cursor:pointer;transition:opacity .15s;position:relative;min-height:4px}
+.trend-bar:hover{opacity:.8}
+.trend-bar.current{background:var(--green2)}
+.funnel-stage{display:flex;align-items:center;gap:12px;margin-bottom:10px}
+.funnel-bar{border-radius:0 7px 7px 0;padding:9px 16px;font-size:12px;font-weight:600;min-width:70px;text-align:right}
+.finance-row{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-bottom:14px}
+
+/* USERS */
+.users-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:12px;padding:16px 20px;flex:1;overflow:auto;align-content:start}
+.user-card{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:16px;display:flex;align-items:center;gap:12px;transition:border-color .15s}
+.user-card:hover{border-color:var(--border2)}
+.user-card-av{width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:700;flex-shrink:0}
+.user-card-info{flex:1}
+.user-card-name{font-size:13px;font-weight:600}
+.user-card-role{font-size:11px;color:var(--text2);margin-top:2px}
+.user-card-actions{display:flex;gap:5px}
+
+/* IMPORT */
+.import-zone{background:var(--bg2);border:2px dashed var(--border);border-radius:16px;padding:52px;text-align:center;max-width:540px;margin:24px auto;cursor:pointer;transition:all .2s}
+.import-zone:hover{border-color:var(--purple);background:var(--bg3)}
+
+/* MISC */
+.empty-state{text-align:center;padding:64px 20px;color:var(--text3)}
+.empty-state i{font-size:38px;margin-bottom:14px;display:block;opacity:.5}
+.empty-state p{font-size:13px}
+.hidden{display:none!important}
+select option{background:var(--bg2)}
+.notify{position:fixed;bottom:20px;right:20px;background:var(--bg2);border:1px solid var(--border2);border-radius:12px;padding:12px 18px;z-index:999;font-size:13px;box-shadow:var(--shadow);display:flex;align-items:center;gap:10px;animation:slideUp .25s ease;max-width:320px}
+@keyframes slideUp{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+.tooltip-wrap{position:relative;display:inline-block}
+.money{font-family:'DM Mono',monospace;font-weight:500}
+.neg-status-chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;font-size:10px;font-weight:600}
+.ns-ativo{background:#251E08;color:#F0C040;border:1px solid #4A3A10}
+.ns-proposta{background:#0D1E35;color:#60A5FA;border:1px solid #1A3A6A}
+.ns-fechado{background:var(--green-bg);color:#86EFAC;border:1px solid #0F3A22}
+.ns-perdido{background:#1A1C24;color:#94A3B8;border:1px solid #2A2E3A}
+.valor-neg{color:var(--gold);font-weight:700}
+.progress-bar{height:6px;background:var(--bg3);border-radius:3px;overflow:hidden;margin-top:4px}
+.progress-fill{height:100%;border-radius:3px}
+.tab-bar{display:flex;gap:2px;padding:0 20px;background:var(--bg2);border-bottom:1px solid var(--border);flex-shrink:0}
+.tab-item{padding:10px 16px;font-size:12px;font-weight:500;color:var(--text2);cursor:pointer;border-bottom:2px solid transparent;transition:all .15s;font-family:inherit;background:none;border-left:none;border-right:none;border-top:none}
+.tab-item:hover{color:var(--text)}
+.tab-item.active{color:var(--purple);border-bottom-color:var(--purple)}
+.divider{height:1px;background:var(--border);margin:2px 0}
+</style>
+</head>
+<body>
+
+<!-- LOGIN -->
+<div id="login-screen">
+  <div class="login-box">
+    <div class="login-logo">
+      <h1>SALES CLUB</h1>
+      <p>CRM de Prospecção Jurídica</p>
+    </div>
+    <div class="role-tabs">
+      <button class="role-tab active" onclick="selectRole('admin',this)"><i class="fa-solid fa-shield-halved"></i> Administrador</button>
+      <button class="role-tab" onclick="selectRole('member',this)"><i class="fa-solid fa-user"></i> Membro</button>
+    </div>
+    <label>E-mail</label>
+    <input type="email" id="l-email" placeholder="seu@email.com" onkeydown="if(event.key==='Enter')doLogin()">
+    <label>Senha</label>
+    <input type="password" id="l-pass" placeholder="••••••••" onkeydown="if(event.key==='Enter')doLogin()">
+    <div class="login-error" id="l-err">E-mail ou senha incorretos.</div>
+    <button class="btn-login" onclick="doLogin()">Entrar no CRM</button>
+  </div>
+</div>
+
+<!-- APP -->
+<div id="app">
+  <div class="topnav">
+    <div class="topnav-logo">
+      <div class="topnav-logo-mark">⚡</div>
+      <span>SALES CLUBE</span>
+    </div>
+    <div class="topnav-links" id="nav-links">
+      <button class="nav-btn active" onclick="setPage('leads',this)"><i class="fa-solid fa-users"></i> Leads</button>
+      <button class="nav-btn" onclick="setPage('negociacoes',this)"><i class="fa-solid fa-handshake"></i> Negociações</button>
+      <button class="nav-btn" onclick="setPage('funil',this)"><i class="fa-solid fa-filter"></i> Funil</button>
+      <button class="nav-btn" onclick="setPage('bi',this)"><i class="fa-solid fa-chart-column"></i> Dashboard BI</button>
+      <button class="nav-btn" onclick="setPage('importar',this)"><i class="fa-solid fa-upload"></i> Importar</button>
+      <button class="nav-btn admin-only" onclick="setPage('usuarios',this)"><i class="fa-solid fa-users-gear"></i> Usuários</button>
+    </div>
+    <div class="topnav-right">
+      <div class="user-chip">
+        <div class="user-avatar" id="nav-av">?</div>
+        <span id="nav-name">Usuário</span>
+        <span class="badge-role" id="nav-role-badge">—</span>
+      </div>
+      <button class="btn-logout" onclick="doLogout()"><i class="fa-solid fa-right-from-bracket"></i> Sair</button>
+    </div>
+  </div>
+
+  <!-- PAGE: LEADS -->
+  <div class="page active" id="page-leads">
+    <div class="page-header">
+      <h2>Leads <span style="color:var(--text2);font-size:11px;font-weight:400" id="lbl-count"></span></h2>
+      <div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input id="search-input" type="text" placeholder="Buscar nome, e-mail, cidade..." oninput="renderLeads()"></div>
+      <div class="view-tog">
+        <button class="vtb active" id="vt-tab" onclick="setView('table')"><i class="fa-solid fa-table"></i></button>
+        <button class="vtb" id="vt-kan" onclick="setView('kanban')"><i class="fa-solid fa-table-columns"></i></button>
+      </div>
+      <button class="btn btn-primary" onclick="openModal()" id="btn-new-lead"><i class="fa-solid fa-plus"></i> Novo Lead</button>
+    </div>
+    <div class="stats-row">
+      <div class="stat-card sc-purple"><div class="stat-label">Total Leads</div><div class="stat-val" id="s-total" style="color:var(--purple)">0</div><div class="stat-sub">na base</div></div>
+      <div class="stat-card sc-blue"><div class="stat-label">Frios</div><div class="stat-val" id="s-frio" style="color:var(--blue)">0</div><div class="stat-sub">sem contato</div></div>
+      <div class="stat-card sc-orange"><div class="stat-label">Mornos</div><div class="stat-val" id="s-morno" style="color:var(--orange)">0</div><div class="stat-sub">em andamento</div></div>
+      <div class="stat-card sc-red"><div class="stat-label">Quentes</div><div class="stat-val" id="s-quente" style="color:var(--red)">0</div><div class="stat-sub">próx. fechamento</div></div>
+      <div class="stat-card sc-green"><div class="stat-label">Convertidos</div><div class="stat-val" id="s-conv" style="color:var(--green)">0</div><div class="stat-sub">fechados</div></div>
+      <div class="stat-card sc-cyan"><div class="stat-label">Tx. Conversão</div><div class="stat-val" id="s-taxa" style="color:var(--cyan)">0%</div><div class="stat-sub">do total</div></div>
+    </div>
+    <div class="filters-bar">
+      <span style="font-size:10px;color:var(--text3);font-weight:700;text-transform:uppercase;letter-spacing:.06em">Status:</span>
+      <button class="chip active" onclick="setFilter('todos',this)">Todos</button>
+      <button class="chip" onclick="setFilter('Frio',this)"><span class="dot dot-frio"></span> Frio</button>
+      <button class="chip" onclick="setFilter('Morno',this)"><span class="dot dot-morno"></span> Morno</button>
+      <button class="chip" onclick="setFilter('Quente',this)"><span class="dot dot-quente"></span> Quente</button>
+      <button class="chip" onclick="setFilter('Convertido',this)"><span class="dot dot-conv"></span> Convertido</button>
+      <button class="chip" onclick="setFilter('Perdido',this)"><span class="dot dot-perdido"></span> Perdido</button>
+      <select class="flt-sel" id="f-estado-filter" onchange="renderLeads()"><option value="">Todos estados</option><option>AC</option><option>AL</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MG</option><option>MS</option><option>MT</option><option>PA</option><option>PB</option><option>PE</option><option>PI</option><option>PR</option><option>RJ</option><option>RN</option><option>RO</option><option>RR</option><option>RS</option><option>SC</option><option>SE</option><option>SP</option><option>TO</option></select>
+      <select class="flt-sel" id="f-esp-filter" onchange="renderLeads()"><option value="">Todas especialidades</option><option>Trabalhista</option><option>Cível</option><option>Criminal</option><option>Tributário</option><option>Família</option><option>Empresarial</option><option>Previdenciário</option><option>Ambiental</option></select>
+      <select class="flt-sel" id="f-closer-filter" onchange="renderLeads()"><option value="">Todos closers</option></select>
+    </div>
+    <!-- TABLE VIEW -->
+    <div class="table-wrap" id="view-table">
+      <table>
+        <thead><tr>
+          <th style="width:36px">#</th>
+          <th onclick="sortBy('nome')">Nome / Razão Social <i class="fa-solid fa-sort" style="font-size:8px"></i></th>
+          <th onclick="sortBy('esp')">Especialidade</th>
+          <th>Telefone / WhatsApp</th>
+          <th>E-mail</th>
+          <th onclick="sortBy('cidade')">Cidade / UF</th>
+          <th>Rede Social</th>
+          <th>Closer</th>
+          <th>Contato realizado?</th>
+          <th>Reunião realizada?</th>
+          <th>Status Reunião</th>
+          <th>Dt. Agend.</th>
+          <th>Dt. Reunião</th>
+          <th>Horário</th>
+          <th onclick="sortBy('status')">Status</th>
+          <th>Observação</th>
+          <th>Próx. Contato</th>
+          <th onclick="sortBy('data')">Últ. Contato</th>
+          <th>Ações</th>
+        </tr></thead>
+        <tbody id="lead-tbody"></tbody>
+      </table>
+    </div>
+    <!-- KANBAN VIEW -->
+    <div class="kanban hidden" id="view-kanban">
+      <div class="k-col"><div class="k-head" style="border-top:3px solid var(--blue)"><span><span class="dot dot-frio" style="margin-right:5px"></span>Frio</span><span class="k-cnt" style="background:#0D1E35;color:#60A5FA" id="kc-frio">0</span></div><div class="k-body" id="kb-frio"></div></div>
+      <div class="k-col"><div class="k-head" style="border-top:3px solid var(--orange)"><span><span class="dot dot-morno" style="margin-right:5px"></span>Morno</span><span class="k-cnt" style="background:var(--orange-bg);color:#FCD34D" id="kc-morno">0</span></div><div class="k-body" id="kb-morno"></div></div>
+      <div class="k-col"><div class="k-head" style="border-top:3px solid var(--red)"><span><span class="dot dot-quente" style="margin-right:5px"></span>Quente</span><span class="k-cnt" style="background:var(--red-bg);color:#FCA5A5" id="kc-quente">0</span></div><div class="k-body" id="kb-quente"></div></div>
+      <div class="k-col"><div class="k-head" style="border-top:3px solid var(--gold)"><span><span class="dot dot-neg" style="margin-right:5px"></span>Negociando</span><span class="k-cnt" style="background:var(--gold-bg);color:var(--gold)" id="kc-neg">0</span></div><div class="k-body" id="kb-neg"></div></div>
+      <div class="k-col"><div class="k-head" style="border-top:3px solid var(--green)"><span><span class="dot dot-conv" style="margin-right:5px"></span>Convertido</span><span class="k-cnt" style="background:var(--green-bg);color:#86EFAC" id="kc-conv">0</span></div><div class="k-body" id="kb-conv"></div></div>
+      <div class="k-col"><div class="k-head" style="border-top:3px solid #64748B"><span><span class="dot dot-perdido" style="margin-right:5px"></span>Perdido</span><span class="k-cnt" style="background:#1A1C24;color:#94A3B8" id="kc-perd">0</span></div><div class="k-body" id="kb-perd"></div></div>
+    </div>
+  </div>
+
+  <!-- PAGE: NEGOCIAÇÕES -->
+  <div class="page" id="page-negociacoes">
+    <div class="page-header">
+      <h2><i class="fa-solid fa-handshake" style="color:var(--gold);margin-right:6px"></i> Negociações Ativas <span style="color:var(--text2);font-size:11px;font-weight:400" id="neg-count"></span></h2>
+      <div class="search-wrap"><i class="fa-solid fa-magnifying-glass"></i><input id="neg-search" type="text" placeholder="Buscar negociação..." oninput="renderNegociacoes()"></div>
+      <select class="flt-sel" id="neg-status-filter" onchange="renderNegociacoes()"><option value="">Todos os status</option><option>Em Negociação</option><option>Proposta Enviada</option><option>Fechado</option><option>Perdido</option></select>
+      <select class="flt-sel admin-only" id="neg-closer-filter" onchange="renderNegociacoes()"><option value="">Todos closers</option></select>
+      <button class="btn btn-primary" onclick="openNegModal()" id="btn-new-neg"><i class="fa-solid fa-plus"></i> Nova Negociação</button>
+    </div>
+    <div class="neg-stats">
+      <div class="stat-card sc-gold"><div class="stat-label">Total em Negociação</div><div class="stat-val money" id="ns-total" style="color:var(--gold)">R$ 0</div><div class="stat-sub" id="ns-total-count">0 negociações</div></div>
+      <div class="stat-card sc-green"><div class="stat-label">Vendas do Mês</div><div class="stat-val money" id="ns-vendas" style="color:var(--green)">R$ 0</div><div class="stat-sub" id="ns-vendas-count">fechamentos</div></div>
+      <div class="stat-card sc-purple"><div class="stat-label">Ticket Médio</div><div class="stat-val money" id="ns-ticket" style="color:var(--purple)">R$ 0</div><div class="stat-sub">média do mês</div></div>
+      <div class="stat-card sc-orange"><div class="stat-label">Negoc. Pendentes</div><div class="stat-val" id="ns-pendentes" style="color:var(--orange)">0</div><div class="stat-sub">aguardando retorno</div></div>
+      <div class="stat-card sc-red"><div class="stat-label">Negoc. Perdidas</div><div class="stat-val" id="ns-perdidas" style="color:var(--red)">0</div><div class="stat-sub">este mês</div></div>
+    </div>
+    <div class="neg-table-wrap">
+      <table class="neg-table">
+        <thead><tr>
+          <th style="width:36px">#</th>
+          <th>Lead / Cliente</th>
+          <th>Closer</th>
+          <th>Produto/Serviço</th>
+          <th>Valor</th>
+          <th>Status Negociação</th>
+          <th>Dt. Reunião Realizada</th>
+          <th>Próx. Contato</th>
+          <th>Comentários</th>
+          <th>Prioridade</th>
+          <th>Ações</th>
+        </tr></thead>
+        <tbody id="neg-tbody"></tbody>
+      </table>
+    </div>
+  </div>
+
+  <!-- PAGE: FUNIL -->
+  <div class="page" id="page-funil">
+    <div class="page-header"><h2><i class="fa-solid fa-filter" style="color:var(--purple);margin-right:6px"></i> Funil de Prospecção</h2></div>
+    <div style="padding:20px;flex:1;overflow:auto;display:flex;gap:20px;flex-wrap:wrap">
+      <div style="min-width:340px;flex:1.2">
+        <div class="bi-card"><div class="bi-title"><i class="fa-solid fa-funnel-dollar"></i> Estágios do Funil</div><div id="funil-vis"></div></div>
+      </div>
+      <div style="min-width:260px;flex:1;display:flex;flex-direction:column;gap:14px">
+        <div class="bi-card"><div class="bi-title"><i class="fa-solid fa-gauge-high"></i> KPIs do Funil</div><div id="funil-kpis"></div></div>
+        <div class="bi-card"><div class="bi-title"><i class="fa-solid fa-clock"></i> Velocidade do Pipeline</div><div id="funil-velocity" style="font-size:12px;line-height:2.2;color:var(--text2)"></div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- PAGE: BI DASHBOARD -->
+  <div class="page" id="page-bi">
+    <div class="page-header">
+      <h2><i class="fa-solid fa-chart-column" style="color:var(--purple);margin-right:6px"></i> Dashboard Power BI</h2>
+      <span style="font-size:11px;color:var(--text2);background:var(--bg3);border:1px solid var(--border);padding:3px 10px;border-radius:999px"><i class="fa-solid fa-circle" style="color:var(--green);font-size:7px"></i> Atualizado agora</span>
+      <div style="margin-left:auto;display:flex;gap:8px">
+        <select class="flt-sel" id="bi-periodo" onchange="renderBi()"><option value="mes">Este mês</option><option value="trimestre">Trimestre</option><option value="ano">Este ano</option></select>
+        <select class="flt-sel admin-only" id="bi-closer-filter" onchange="renderBi()"><option value="">Todos closers</option></select>
+      </div>
+    </div>
+    <div class="bi-scroll"><div class="bi-grid" id="bi-grid"></div></div>
+  </div>
+
+  <!-- PAGE: IMPORTAR -->
+  <div class="page" id="page-importar">
+    <div class="page-header"><h2>Importar Leads</h2></div>
+    <div style="flex:1;overflow:auto;padding-bottom:20px">
+      <div class="import-zone" onclick="document.getElementById('csv-file').click()">
+        <i class="fa-solid fa-file-csv" style="display:block;font-size:44px;color:var(--text3);margin-bottom:14px"></i>
+        <p style="font-weight:600;margin-bottom:8px;font-size:14px">Arraste ou clique para importar CSV</p>
+        <p style="font-size:11px;color:var(--text2);margin-bottom:18px">Colunas: nome, oab, especialidade, telefone, email, cidade, estado, rede_social, closer, contato_realizado, reuniao_agendada, status_reuniao, dt_agendamento, dt_reuniao, horario, status, observacoes, proximo_contato</p>
+        <input type="file" id="csv-file" accept=".csv" style="display:none" onchange="importCSV(this)">
+        <button class="btn btn-primary" style="pointer-events:none"><i class="fa-solid fa-upload"></i> Selecionar arquivo</button>
+      </div>
+      <div id="import-result" style="text-align:center;font-size:13px;padding:0 20px"></div>
+    </div>
+  </div>
+
+  <!-- PAGE: USUÁRIOS -->
+  <div class="page" id="page-usuarios">
+    <div class="page-header"><h2>Gestão de Usuários</h2><button class="btn btn-primary" onclick="openUserModal()"><i class="fa-solid fa-plus"></i> Novo Usuário</button></div>
+    <div class="users-grid" id="users-grid"></div>
+  </div>
+</div>
+
+<!-- MODAL LEAD -->
+<div class="overlay" id="modal-lead">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="modal-title">Novo Lead</h3>
+      <button class="btn btn-icon" onclick="closeModal('modal-lead')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="section-title"><i class="fa-solid fa-id-card"></i> Identificação</div>
+      <div class="field-row">
+        <div class="field-group"><label>Nome / Razão Social *</label><input id="f-nome" placeholder="Dr. João Silva"></div>
+        <div class="field-group"><label>OAB</label><input id="f-oab" placeholder="OAB/BA 12345"></div>
+      </div>
+      <div class="field-row">
+        <div class="field-group"><label>Especialidade</label><select id="f-esp"><option value="">Selecione...</option><option>Trabalhista</option><option>Cível</option><option>Criminal</option><option>Tributário</option><option>Família</option><option>Empresarial</option><option>Previdenciário</option><option>Ambiental</option></select></div>
+        <div class="field-group"><label>Status do Lead</label><select id="f-status"><option>Frio</option><option>Morno</option><option>Quente</option><option>Negociando</option><option>Convertido</option><option>Perdido</option></select></div>
+      </div>
+      <div class="section-title"><i class="fa-solid fa-phone"></i> Contato</div>
+      <div class="field-row">
+        <div class="field-group"><label>Telefone / WhatsApp</label><input id="f-tel" placeholder="(71) 99999-0000"></div>
+        <div class="field-group"><label>E-mail</label><input type="email" id="f-email" placeholder="joao@escritorio.com"></div>
+      </div>
+      <div class="field-row">
+        <div class="field-group"><label>Cidade</label><input id="f-cidade" placeholder="Salvador"></div>
+        <div class="field-group"><label>Estado</label><select id="f-estado"><option value="">UF</option><option>AC</option><option>AL</option><option>AM</option><option>BA</option><option>CE</option><option>DF</option><option>ES</option><option>GO</option><option>MA</option><option>MG</option><option>MS</option><option>MT</option><option>PA</option><option>PB</option><option>PE</option><option>PI</option><option>PR</option><option>RJ</option><option>RN</option><option>RO</option><option>RR</option><option>RS</option><option>SC</option><option>SE</option><option>SP</option><option>TO</option></select></div>
+      </div>
+      <div class="field-group"><label>Rede Social (LinkedIn / Instagram)</label><input id="f-social" placeholder="@advogadojoao ou linkedin.com/in/joao"></div>
+      <div class="section-title"><i class="fa-solid fa-calendar"></i> Prospecção & Reunião</div>
+      <div class="field-row">
+        <div class="field-group"><label>Closer Responsável</label><select id="f-closer"></select></div>
+        <div class="field-group"><label>Contato Realizado?</label><select id="f-contato"><option value="">—</option><option>Sim</option><option>Não</option><option>Tentativa</option></select></div>
+      </div>
+      <div class="field-row">
+        <div class="field-group"><label>Reunião Agendada?</label><select id="f-reuniao"><option value="">—</option><option>Sim</option><option>Não</option></select></div>
+        <div class="field-group"><label>Status da Reunião</label><select id="f-status-reuniao"><option value="">—</option><option>Confirmada</option><option>Realizada</option><option>No-show</option><option>Remarcada</option><option>Cancelada</option></select></div>
+      </div>
+      <div class="field-row3">
+        <div class="field-group"><label>Data Agendamento</label><input type="date" id="f-dtAgend"></div>
+        <div class="field-group"><label>Data da Reunião</label><input type="date" id="f-dtReuniao"></div>
+        <div class="field-group"><label>Horário</label><input type="time" id="f-horario"></div>
+      </div>
+      <div class="section-title"><i class="fa-solid fa-clock-rotate-left"></i> Histórico</div>
+      <div class="field-row">
+        <div class="field-group"><label>Último Contato</label><input type="date" id="f-data"></div>
+        <div class="field-group"><label>Próximo Contato</label><input type="date" id="f-prox"></div>
+      </div>
+      <div class="field-group"><label>Observações / Histórico</label><textarea id="f-obs" placeholder="Notas, histórico, pontos de atenção..."></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('modal-lead')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveLead()"><i class="fa-solid fa-check"></i> Salvar Lead</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL NEGOCIAÇÃO -->
+<div class="overlay" id="modal-neg">
+  <div class="modal">
+    <div class="modal-head">
+      <h3 id="neg-modal-title">Nova Negociação</h3>
+      <button class="btn btn-icon" onclick="closeModal('modal-neg')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="modal-body">
+      <div class="section-title"><i class="fa-solid fa-handshake"></i> Dados da Negociação</div>
+      <div class="field-row">
+        <div class="field-group"><label>Lead / Cliente *</label><select id="n-lead"></select></div>
+        <div class="field-group"><label>Closer Responsável</label><select id="n-closer"></select></div>
+      </div>
+      <div class="field-row">
+        <div class="field-group"><label>Produto / Serviço em Negociação *</label><input id="n-produto" placeholder="Ex: Consultoria mensal, Implantação..."></div>
+        <div class="field-group"><label>Valor da Negociação (R$) *</label><input id="n-valor" type="number" placeholder="0,00" min="0" step="0.01"></div>
+      </div>
+      <div class="field-row">
+        <div class="field-group"><label>Status da Negociação</label><select id="n-status"><option>Em Negociação</option><option>Proposta Enviada</option><option>Fechado</option><option>Perdido</option></select></div>
+        <div class="field-group"><label>Prioridade</label><select id="n-prioridade"><option>Alta</option><option>Média</option><option>Baixa</option></select></div>
+      </div>
+      <div class="section-title"><i class="fa-solid fa-calendar"></i> Datas</div>
+      <div class="field-row3">
+        <div class="field-group"><label>Data Reunião Realizada</label><input type="date" id="n-dtReuniao"></div>
+        <div class="field-group"><label>Próximo Contato</label><input type="date" id="n-proxContato"></div>
+        <div class="field-group"><label>Previsão de Fechamento</label><input type="date" id="n-previsao"></div>
+      </div>
+      <div class="section-title"><i class="fa-solid fa-message"></i> Acompanhamento</div>
+      <div class="field-group"><label>Comentários / Histórico da Negociação</label><textarea id="n-comentarios" rows="4" placeholder="Registro do andamento da negociação, objeções, condições discutidas..."></textarea></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('modal-neg')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveNegociacao()"><i class="fa-solid fa-check"></i> Salvar Negociação</button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL USUÁRIO -->
+<div class="overlay" id="modal-user">
+  <div class="modal" style="max-width:420px">
+    <div class="modal-head"><h3 id="modal-user-title">Novo Usuário</h3><button class="btn btn-icon" onclick="closeModal('modal-user')"><i class="fa-solid fa-xmark"></i></button></div>
+    <div class="modal-body">
+      <div class="field-row">
+        <div class="field-group"><label>Nome completo</label><input id="u-nome" placeholder="Ana Closers"></div>
+        <div class="field-group"><label>Papel</label><select id="u-role"><option value="admin">Administrador</option><option value="member">Membro</option></select></div>
+      </div>
+      <div class="field-group"><label>E-mail</label><input type="email" id="u-email" placeholder="ana@salesclube.com"></div>
+      <div class="field-group"><label>Senha</label><input type="password" id="u-pass" placeholder="••••••••"></div>
+    </div>
+    <div class="modal-foot">
+      <button class="btn" onclick="closeModal('modal-user')">Cancelar</button>
+      <button class="btn btn-primary" onclick="saveUser()"><i class="fa-solid fa-check"></i> Salvar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+/* ═══════════════════════════════
+   DATA
+═══════════════════════════════ */
+let users=[
+  {id:1,nome:"Admin Master",email:"admin@salesclube.com",pass:"admin123",role:"admin",cor:"#8B7FF5"},
+  {id:2,nome:"Ana Closers",email:"sdr@salesclube.com",pass:"membro123",role:"member",cor:"#1FC87A"},
+  {id:3,nome:"Carlos SDR",email:"carlos@salesclube.com",pass:"carlos123",role:"member",cor:"#F5A623"},
+  {id:4,nome:"Beatriz SDR",email:"beatriz@salesclube.com",pass:"beatriz123",role:"member",cor:"#22D3EE"},
+];
+let leads=[
+  {id:1,nome:"Dr. Carlos Mendes",oab:"OAB/BA 23456",esp:"Trabalhista",status:"Frio",tel:"(71) 98765-4321",email:"carlos@mendesadv.com",cidade:"Salvador",estado:"BA",social:"@carlosmendesadv",closer:"Ana Closers",contato:"Sim",reuniao:"Não",statusReuniao:"",dtAgend:"",dtReuniao:"",horario:"",data:"2025-04-10",prox:"2025-05-12",obs:"Enviado email inicial. Sem retorno ainda."},
+  {id:2,nome:"Dra. Ana Paula Lima",oab:"OAB/SP 87654",esp:"Cível",status:"Morno",tel:"(11) 91234-5678",email:"ana@limaadvogados.com",cidade:"São Paulo",estado:"SP",social:"linkedin.com/in/anapaula",closer:"Carlos SDR",contato:"Sim",reuniao:"Sim",statusReuniao:"Confirmada",dtAgend:"2025-04-20",dtReuniao:"2025-04-25",horario:"14:00",data:"2025-04-22",prox:"2025-05-15",obs:"Ligou pedindo proposta. Muito receptiva."},
+  {id:3,nome:"Dr. Roberto Farias",oab:"OAB/RJ 34512",esp:"Tributário",status:"Negociando",tel:"(21) 99887-6655",email:"roberto@fariaslaw.com",cidade:"Rio de Janeiro",estado:"RJ",social:"@robertofariaslaw",closer:"Beatriz SDR",contato:"Sim",reuniao:"Sim",statusReuniao:"Realizada",dtAgend:"2025-04-25",dtReuniao:"2025-04-30",horario:"10:00",data:"2025-04-28",prox:"2025-05-08",obs:"Muito interessado. Aguarda proposta formal."},
+  {id:4,nome:"Dra. Fernanda Costa",oab:"OAB/MG 11223",esp:"Família",status:"Convertido",tel:"(31) 97654-3210",email:"fernanda@costaadv.com",cidade:"Belo Horizonte",estado:"MG",social:"@dra.fernandacosta",closer:"Ana Closers",contato:"Sim",reuniao:"Sim",statusReuniao:"Realizada",dtAgend:"2025-04-28",dtReuniao:"2025-05-01",horario:"09:00",data:"2025-05-01",prox:"",obs:"Fechou contrato. Cliente ativo desde mai/25."},
+  {id:5,nome:"Dr. Paulo Alves",oab:"OAB/BA 55678",esp:"Criminal",status:"Frio",tel:"(71) 92233-4455",email:"paulo@alves.adv.br",cidade:"Feira de Santana",estado:"BA",social:"",closer:"Carlos SDR",contato:"Tentativa",reuniao:"Não",statusReuniao:"",dtAgend:"",dtReuniao:"",horario:"",data:"2025-03-15",prox:"2025-05-10",obs:"3 tentativas sem resposta. Tentar WhatsApp."},
+  {id:6,nome:"Dra. Márcia Souza",oab:"OAB/PR 66789",esp:"Empresarial",status:"Morno",tel:"(41) 93344-5566",email:"marcia@souzaadv.com",cidade:"Curitiba",estado:"PR",social:"linkedin.com/in/marciasouza",closer:"Beatriz SDR",contato:"Sim",reuniao:"Sim",statusReuniao:"Remarcada",dtAgend:"2025-04-18",dtReuniao:"2025-05-10",horario:"15:30",data:"2025-04-18",prox:"2025-05-09",obs:"Segunda reunião agendada."},
+  {id:7,nome:"Dr. Henrique Barros",oab:"OAB/CE 44321",esp:"Previdenciário",status:"Quente",tel:"(85) 98877-6655",email:"henrique@barrosadv.com",cidade:"Fortaleza",estado:"CE",social:"@henriquebarrosadv",closer:"Ana Closers",contato:"Sim",reuniao:"Sim",statusReuniao:"Confirmada",dtAgend:"2025-05-02",dtReuniao:"2025-05-09",horario:"11:00",data:"2025-05-03",prox:"2025-05-09",obs:"Ótimo fit. Alta chance de fechar."},
+  {id:8,nome:"Dra. Juliana Mota",oab:"OAB/RS 22987",esp:"Trabalhista",status:"Frio",tel:"(51) 97766-5544",email:"juliana@motaadv.com",cidade:"Porto Alegre",estado:"RS",social:"",closer:"Carlos SDR",contato:"Não",reuniao:"Não",statusReuniao:"",dtAgend:"",dtReuniao:"",horario:"",data:"",prox:"2025-05-14",obs:"Lead captado via LinkedIn."},
+  {id:9,nome:"Dr. Leonardo Pires",oab:"OAB/GO 33210",esp:"Tributário",status:"Perdido",tel:"(62) 96655-4433",email:"leo@pireslaw.com",cidade:"Goiânia",estado:"GO",social:"@leopireslaw",closer:"Beatriz SDR",contato:"Sim",reuniao:"Sim",statusReuniao:"No-show",dtAgend:"2025-04-10",dtReuniao:"2025-04-15",horario:"16:00",data:"2025-04-15",prox:"",obs:"No-show na reunião. Tentativas sem sucesso."},
+  {id:10,nome:"Dra. Camila Rocha",oab:"OAB/PE 77123",esp:"Empresarial",status:"Negociando",tel:"(81) 99112-3344",email:"camila@rochajur.com",cidade:"Recife",estado:"PE",social:"@camilarochaadv",closer:"Carlos SDR",contato:"Sim",reuniao:"Sim",statusReuniao:"Realizada",dtAgend:"2025-04-30",dtReuniao:"2025-05-05",horario:"10:00",data:"2025-05-05",prox:"2025-05-12",obs:"Enviou objeções de preço. Trabalhar proposta flexível."},
+];
+let negociacoes=[
+  {id:1,leadId:3,nomeLead:"Dr. Roberto Farias",closer:"Beatriz SDR",produto:"Consultoria Tributária Mensal",valor:3500,status:"Em Negociação",prioridade:"Alta",dtReuniao:"2025-04-30",proxContato:"2025-05-09",previsao:"2025-05-20",comentarios:"Reunião realizada. Cliente pediu ajuste no escopo. Enviar nova proposta até dia 09."},
+  {id:2,leadId:4,nomeLead:"Dra. Fernanda Costa",closer:"Ana Closers",produto:"Implantação CRM Jurídico",valor:4800,status:"Fechado",prioridade:"Alta",dtReuniao:"2025-05-01",proxContato:"",previsao:"2025-05-05",comentarios:"Contrato assinado em 01/05. Onboarding agendado para 15/05."},
+  {id:3,leadId:10,nomeLead:"Dra. Camila Rocha",closer:"Carlos SDR",produto:"Gestão de Processos Trabalhistas",valor:2800,status:"Proposta Enviada",prioridade:"Média",dtReuniao:"2025-05-05",proxContato:"2025-05-12",previsao:"2025-05-18",comentarios:"Proposta enviada em 06/05. Aguardando retorno sobre prazo de implantação."},
+  {id:4,leadId:7,nomeLead:"Dr. Henrique Barros",closer:"Ana Closers",produto:"Assessoria Previdenciária",valor:1900,status:"Em Negociação",prioridade:"Alta",dtReuniao:"2025-05-09",proxContato:"2025-05-10",previsao:"2025-05-15",comentarios:"Reunião agendada. Muito interessado. Preparar proposta com cases do setor."},
+];
+let nextId=11,nextUserId=5,nextNegId=5;
+let filterStatus='todos',currentView='table',sortCol='nome',sortDir=1;
+let editingLeadId=null,editingUserId=null,editingNegId=null,selectedRole='admin',currentUser=null;
+
+/* ═══════════════════════════════
+   AUTH
+═══════════════════════════════ */
+function selectRole(r,el){
+  selectedRole=r;
+  document.querySelectorAll('.role-tab').forEach(t=>t.classList.remove('active'));
+  el.classList.add('active');
+}
+function doLogin(){
+  const email=document.getElementById('l-email').value.trim();
+  const pass=document.getElementById('l-pass').value;
+  const u=users.find(x=>x.email===email&&x.pass===pass&&x.role===selectedRole);
+  if(!u){document.getElementById('l-err').style.display='block';return;}
+  currentUser=u;
+  document.getElementById('l-err').style.display='none';
+  document.getElementById('login-screen').style.display='none';
+  const app=document.getElementById('app');
+  app.style.display='flex';app.style.flexDirection='column';
+  document.getElementById('nav-av').textContent=initials(u.nome);
+  document.getElementById('nav-av').style.background=u.cor+'33';
+  document.getElementById('nav-av').style.color=u.cor;
+  document.getElementById('nav-name').textContent=u.nome;
+  const rb=document.getElementById('nav-role-badge');
+  if(u.role==='admin'){rb.textContent='Admin';rb.className='badge-role badge-admin';}
+  else{rb.textContent='Membro';rb.className='badge-role badge-member';}
+  document.querySelectorAll('.admin-only').forEach(el=>el.style.display=u.role==='admin'?'':'none');
+  document.getElementById('btn-new-lead').style.display=u.role==='admin'?'':'none';
+  document.getElementById('btn-new-neg').style.display=u.role==='admin'?'':'none';
+  populateCloserFilter();populateNegCloserFilter();populateBiCloserFilter();
+  renderLeads();renderBi();renderUsers();renderNegociacoes();
+}
+function doLogout(){
+  currentUser=null;
+  document.getElementById('login-screen').style.display='flex';
+  document.getElementById('app').style.display='none';
+  document.getElementById('l-email').value='';document.getElementById('l-pass').value='';
+}
+
+/* ═══════════════════════════════
+   NAV
+═══════════════════════════════ */
+function setPage(p,btn){
+  document.querySelectorAll('.page').forEach(el=>el.classList.remove('active'));
+  document.getElementById('page-'+p).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b=>b.classList.remove('active'));
+  if(btn)btn.classList.add('active');
+  if(p==='bi')renderBi();
+  if(p==='funil')renderFunil();
+  if(p==='negociacoes')renderNegociacoes();
+}
+function setView(v){
+  currentView=v;
+  document.getElementById('view-table').classList.toggle('hidden',v!=='table');
+  document.getElementById('view-kanban').classList.toggle('hidden',v!=='kanban');
+  document.getElementById('vt-tab').classList.toggle('active',v==='table');
+  document.getElementById('vt-kan').classList.toggle('active',v==='kanban');
+}
+
+/* ═══════════════════════════════
+   FILTER / SORT
+═══════════════════════════════ */
+function setFilter(s,el){
+  filterStatus=s;
+  document.querySelectorAll('.chip').forEach(b=>b.classList.remove('active'));
+  el.classList.add('active');
+  renderLeads();
+}
+function sortBy(col){sortCol=col;sortDir*=-1;renderLeads();}
+function filteredLeads(){
+  const q=(document.getElementById('search-input').value||'').toLowerCase();
+  const est=document.getElementById('f-estado-filter').value;
+  const esp=document.getElementById('f-esp-filter').value;
+  const cl=document.getElementById('f-closer-filter').value;
+  let fl=leads.filter(l=>{
+    if(filterStatus!=='todos'&&l.status!==filterStatus)return false;
+    if(est&&l.estado!==est)return false;
+    if(esp&&l.esp!==esp)return false;
+    if(cl&&l.closer!==cl)return false;
+    if(q&&![l.nome,l.email,l.cidade,l.oab,l.closer].some(x=>(x||'').toLowerCase().includes(q)))return false;
+    return true;
+  });
+  fl.sort((a,b)=>(a[sortCol]||'').localeCompare(b[sortCol]||'')*sortDir);
+  return fl;
+}
+function populateCloserFilter(){
+  document.getElementById('f-closer-filter').innerHTML='<option value="">Todos closers</option>'+users.map(u=>`<option>${u.nome}</option>`).join('');
+}
+function populateNegCloserFilter(){
+  const sel=document.getElementById('neg-closer-filter');
+  if(sel)sel.innerHTML='<option value="">Todos closers</option>'+users.map(u=>`<option>${u.nome}</option>`).join('');
+}
+function populateBiCloserFilter(){
+  const sel=document.getElementById('bi-closer-filter');
+  if(sel)sel.innerHTML='<option value="">Todos closers</option>'+users.map(u=>`<option>${u.nome}</option>`).join('');
+}
+function populateCloserSelect(){
+  document.getElementById('f-closer').innerHTML='<option value="">Selecione...</option>'+users.map(u=>`<option>${u.nome}</option>`).join('');
+}
+function populateNegLeadSelect(){
+  const reunRealizados=leads.filter(l=>l.statusReuniao==='Realizada'||l.status==='Negociando');
+  document.getElementById('n-lead').innerHTML='<option value="">Selecione o lead...</option>'+reunRealizados.map(l=>`<option value="${l.id}">${l.nome}</option>`).join('');
+}
+function populateNegCloserSelect(){
+  document.getElementById('n-closer').innerHTML='<option value="">Selecione...</option>'+users.map(u=>`<option>${u.nome}</option>`).join('');
+}
+
+/* ═══════════════════════════════
+   RENDER LEADS
+═══════════════════════════════ */
+function initials(n){return(n||'?').split(' ').slice(0,2).map(w=>w[0]).join('').toUpperCase();}
+function statusPill(s){
+  const m={
+    Frio:['p-frio','dot-frio'],Morno:['p-morno','dot-morno'],
+    Quente:['p-quente','dot-quente'],Convertido:['p-convertido','dot-conv'],
+    Perdido:['p-perdido','dot-perdido'],Negociando:['p-negociando','dot-neg']
+  };
+  const[pc,dc]=m[s]||['p-frio','dot-frio'];
+  return`<span class="pill ${pc}"><span class="dot ${dc}"></span>${s}</span>`;
+}
+function simBadge(v){
+  if(!v||v==='—'||v===''||v==='Não')return`<span style="color:var(--text3);font-size:10px"><i class="fa-solid fa-minus"></i></span>`;
+  if(v==='Sim')return`<span class="sim-badge sim-s"><i class="fa-solid fa-check"></i> Sim</span>`;
+  return`<span style="color:var(--orange);font-size:10px"><i class="fa-solid fa-clock"></i> ${v}</span>`;
+}
+function statusColor(s){
+  const m={Frio:'#4B9EF5',Morno:'#F5A623',Quente:'#E8514F',Convertido:'#1FC87A',Perdido:'#64748B',Negociando:'#F0C040'};
+  return m[s]||'#8B7FF5';
+}
+function upcomingColor(d){
+  if(!d)return'var(--text3)';
+  const diff=(new Date(d)-new Date())/86400000;
+  if(diff<0)return'var(--red)';
+  if(diff<3)return'var(--orange)';
+  return'var(--green)';
+}
+function fmtMoney(v){
+  return'R$ '+Number(v||0).toLocaleString('pt-BR',{minimumFractionDigits:2,maximumFractionDigits:2});
+}
+
+function renderLeads(){
+  const fl=filteredLeads();
+  document.getElementById('lbl-count').textContent=`(${fl.length})`;
+  document.getElementById('s-total').textContent=leads.length;
+  document.getElementById('s-frio').textContent=leads.filter(l=>l.status==='Frio').length;
+  document.getElementById('s-morno').textContent=leads.filter(l=>l.status==='Morno').length;
+  document.getElementById('s-quente').textContent=leads.filter(l=>l.status==='Quente').length;
+  document.getElementById('s-conv').textContent=leads.filter(l=>l.status==='Convertido').length;
+  const tot=leads.length,conv=leads.filter(l=>l.status==='Convertido').length;
+  document.getElementById('s-taxa').textContent=tot?Math.round(conv/tot*100)+'%':'0%';
+  const canEdit=currentUser&&currentUser.role==='admin';
+  document.getElementById('lead-tbody').innerHTML=fl.map(l=>`
+  <tr>
+    <td><div class="avatar" style="background:${statusColor(l.status)}22;color:${statusColor(l.status)}">${initials(l.nome)}</div></td>
+    <td><div style="font-weight:600;max-width:160px;overflow:hidden;text-overflow:ellipsis">${l.nome}</div><div style="font-size:10px;color:var(--text3)">${l.oab||''}</div></td>
+    <td><span class="tag">${l.esp||'—'}</span></td>
+    <td>${l.tel?`<a href="https://wa.me/55${l.tel.replace(/\D/g,'')}" target="_blank" style="color:var(--green);text-decoration:none;font-size:11px"><i class="fa-brands fa-whatsapp"></i> ${l.tel}</a>`:'—'}</td>
+    <td style="font-size:11px;color:var(--text2);max-width:150px;overflow:hidden;text-overflow:ellipsis">${l.email||'—'}</td>
+    <td style="font-size:11px">${l.cidade||''}${l.estado?' / '+l.estado:''}</td>
+    <td style="font-size:11px">${l.social?`<span style="color:var(--blue)"><i class="fa-brands fa-instagram"></i> ${l.social}</span>`:'—'}</td>
+    <td><span style="font-size:11px"><i class="fa-solid fa-user-tie" style="color:var(--cyan)"></i> ${l.closer||'—'}</span></td>
+    <td>${simBadge(l.contato)}</td>
+    <td>${simBadge(l.reuniao)}</td>
+    <td><span style="font-size:10px;color:var(--text2)">${l.statusReuniao||'—'}</span></td>
+    <td style="font-size:10px;color:var(--text2)">${l.dtAgend||'—'}</td>
+    <td style="font-size:10px;color:var(--text2)">${l.dtReuniao||'—'}</td>
+    <td style="font-size:10px;color:var(--text2)">${l.horario||'—'}</td>
+    <td>${statusPill(l.status)}</td>
+    <td><span class="tag" style="max-width:140px;display:inline-block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${l.obs||''}">${l.obs?l.obs.slice(0,38)+(l.obs.length>38?'…':''):'—'}</span></td>
+    <td style="font-size:10px;color:${upcomingColor(l.prox)}">${l.prox||'—'}</td>
+    <td style="font-size:10px;color:var(--text2)">${l.data||'—'}</td>
+    <td style="display:flex;gap:4px">
+      <button class="btn btn-icon btn-sm" onclick="openEdit(${l.id})" title="Editar"><i class="fa-solid fa-pen"></i></button>
+      ${canEdit?`<button class="btn btn-icon btn-sm btn-danger" onclick="deleteLead(${l.id})" title="Excluir"><i class="fa-solid fa-trash"></i></button>`:''}
+    </td>
+  </tr>`).join('');
+
+  // KANBAN
+  const km={Frio:'frio',Morno:'morno',Quente:'quente',Negociando:'neg',Convertido:'conv',Perdido:'perd'};
+  Object.entries(km).forEach(([s,k])=>{
+    const items=leads.filter(l=>l.status===s);
+    const cnt=document.getElementById('kc-'+k);if(cnt)cnt.textContent=items.length;
+    const body=document.getElementById('kb-'+k);if(!body)return;
+    body.innerHTML=items.map(l=>`
+    <div class="k-card" onclick="openEdit(${l.id})">
+      <div class="k-card-name">${l.nome}</div>
+      <div class="k-card-meta"><i class="fa-solid fa-gavel" style="font-size:9px"></i> ${l.esp||'—'}</div>
+      <div class="k-card-meta"><i class="fa-solid fa-map-pin" style="font-size:9px"></i> ${l.cidade||''}${l.estado?' / '+l.estado:''}</div>
+      <div class="k-card-meta" style="margin-top:4px"><i class="fa-solid fa-user-tie" style="font-size:9px;color:var(--cyan)"></i> ${l.closer||'—'}</div>
+    </div>`).join('');
+  });
+}
+
+/* ═══════════════════════════════
+   MODAL LEAD
+═══════════════════════════════ */
+function openModal(){
+  editingLeadId=null;
+  document.getElementById('modal-title').textContent='Novo Lead';
+  ['nome','oab','tel','email','cidade','obs','social','data','prox','dtAgend','dtReuniao','horario'].forEach(f=>{
+    const el=document.getElementById('f-'+f);if(el)el.value='';
+  });
+  ['esp','estado','contato','reuniao'].forEach(f=>{const el=document.getElementById('f-'+f);if(el)el.value='';});
+  document.getElementById('f-status').value='Frio';
+  document.getElementById('f-status-reuniao').value='';
+  document.getElementById('f-data').value=today();
+  populateCloserSelect();
+  document.getElementById('modal-lead').classList.add('open');
+}
+function openEdit(id){
+  const l=leads.find(x=>x.id===id);if(!l)return;
+  editingLeadId=id;
+  document.getElementById('modal-title').textContent='Editar Lead';
+  populateCloserSelect();
+  const fields={nome:l.nome,oab:l.oab,esp:l.esp,status:l.status,tel:l.tel,email:l.email,cidade:l.cidade,estado:l.estado,social:l.social,closer:l.closer,contato:l.contato,reuniao:l.reuniao,'status-reuniao':l.statusReuniao,dtAgend:l.dtAgend,dtReuniao:l.dtReuniao,horario:l.horario,data:l.data,prox:l.prox,obs:l.obs};
+  Object.entries(fields).forEach(([k,v])=>{const el=document.getElementById('f-'+k);if(el)el.value=v||'';});
+  document.getElementById('modal-lead').classList.add('open');
+}
+function closeModal(id){document.getElementById(id).classList.remove('open');}
+function v(id){const el=document.getElementById(id);return el?el.value:'';}
+function today(){return new Date().toISOString().split('T')[0];}
+function saveLead(){
+  const nome=v('f-nome').trim();
+  if(!nome){notify('Informe o nome do lead.','error');return;}
+  const d={nome,oab:v('f-oab'),esp:v('f-esp'),status:v('f-status'),tel:v('f-tel'),email:v('f-email'),cidade:v('f-cidade'),estado:v('f-estado'),social:v('f-social'),closer:v('f-closer'),contato:v('f-contato'),reuniao:v('f-reuniao'),statusReuniao:v('f-status-reuniao'),dtAgend:v('f-dtAgend'),dtReuniao:v('f-dtReuniao'),horario:v('f-horario'),data:v('f-data'),prox:v('f-prox'),obs:v('f-obs')};
+  if(editingLeadId){
+    const i=leads.findIndex(x=>x.id===editingLeadId);leads[i]={...leads[i],...d};
+  }else{leads.push({id:nextId++,...d});}
+  closeModal('modal-lead');renderLeads();renderBi();renderFunil();
+  notify(editingLeadId?'Lead atualizado!':'Lead criado!','success');
+}
+function deleteLead(id){
+  if(!confirm('Remover este lead definitivamente?'))return;
+  leads=leads.filter(l=>l.id!==id);
+  renderLeads();renderBi();renderFunil();
+  notify('Lead removido.','info');
+}
+
+/* ═══════════════════════════════
+   NEGOCIAÇÕES
+═══════════════════════════════ */
+function filteredNeg(){
+  const q=(document.getElementById('neg-search').value||'').toLowerCase();
+  const st=document.getElementById('neg-status-filter').value;
+  const clEl=document.getElementById('neg-closer-filter');
+  const cl=clEl?clEl.value:'';
+  let list=[...negociacoes];
+  if(currentUser&&currentUser.role==='member')list=list.filter(n=>n.closer===currentUser.nome);
+  if(st)list=list.filter(n=>n.status===st);
+  if(cl)list=list.filter(n=>n.closer===cl);
+  if(q)list=list.filter(n=>[n.nomeLead,n.produto,n.closer].some(x=>(x||'').toLowerCase().includes(q)));
+  return list;
+}
+function renderNegociacoes(){
+  const list=filteredNeg();
+  const isAdmin=currentUser&&currentUser.role==='admin';
+  // stats — scope by member if needed
+  const scope=isAdmin?negociacoes:negociacoes.filter(n=>n.closer===currentUser.nome);
+  const ativas=scope.filter(n=>n.status==='Em Negociação'||n.status==='Proposta Enviada');
+  const fechadas=scope.filter(n=>n.status==='Fechado');
+  const perdidas=scope.filter(n=>n.status==='Perdido');
+  const totalAtivo=ativas.reduce((s,n)=>s+Number(n.valor||0),0);
+  const totalFechado=fechadas.reduce((s,n)=>s+Number(n.valor||0),0);
+  const ticket=fechadas.length?totalFechado/fechadas.length:0;
+  document.getElementById('neg-count').textContent=`(${list.length})`;
+  document.getElementById('ns-total').textContent=fmtMoney(totalAtivo);
+  document.getElementById('ns-total-count').textContent=ativas.length+' ativas';
+  document.getElementById('ns-vendas').textContent=fmtMoney(totalFechado);
+  document.getElementById('ns-vendas-count').textContent=fechadas.length+' fechamento'+(fechadas.length!==1?'s':'');
+  document.getElementById('ns-ticket').textContent=fmtMoney(ticket);
+  document.getElementById('ns-pendentes').textContent=ativas.length;
+  document.getElementById('ns-perdidas').textContent=perdidas.length;
+
+  const negStatusChip=(s)=>{
+    const m={
+      'Em Negociação':'ns-ativo','Proposta Enviada':'ns-proposta',
+      'Fechado':'ns-fechado','Perdido':'ns-perdido'
+    };
+    return`<span class="neg-status-chip ${m[s]||'ns-ativo'}">${s}</span>`;
+  };
+  const priColor={Alta:'var(--red)',Média:'var(--orange)',Baixa:'var(--green)'};
+
+  document.getElementById('neg-tbody').innerHTML=list.length?list.map(n=>{
+    const lead=leads.find(l=>l.id===n.leadId)||{};
+    const hoje=new Date();const proxD=n.proxContato?new Date(n.proxContato):null;
+    const overdue=proxD&&proxD<hoje&&n.status!=='Fechado'&&n.status!=='Perdido';
+    return`<tr${overdue?' style="background:rgba(232,81,79,.06)"':''}>
+      <td><div class="avatar" style="background:var(--gold-bg);color:var(--gold)">${initials(n.nomeLead)}</div></td>
+      <td>
+        <div style="font-weight:600">${n.nomeLead}</div>
+        <div style="font-size:10px;color:var(--text3)">${lead.esp||''} • ${lead.estado||''}</div>
+      </td>
+      <td><span style="font-size:11px"><i class="fa-solid fa-user-tie" style="color:var(--cyan)"></i> ${n.closer||'—'}</span></td>
+      <td>
+        <div style="font-weight:500">${n.produto}</div>
+      </td>
+      <td><span class="valor-neg money">${fmtMoney(n.valor)}</span></td>
+      <td>${negStatusChip(n.status)}</td>
+      <td style="font-size:11px;color:var(--text2)">${n.dtReuniao||'—'}</td>
+      <td style="font-size:11px;color:${n.proxContato?upcomingColor(n.proxContato):'var(--text3)'}">
+        ${overdue?'<i class="fa-solid fa-triangle-exclamation" style="color:var(--red)"></i> ':''} ${n.proxContato||'—'}
+      </td>
+      <td style="max-width:220px"><span style="font-size:11px;color:var(--text2);display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap" title="${n.comentarios||''}">${n.comentarios?n.comentarios.slice(0,50)+(n.comentarios.length>50?'…':''):'—'}</span></td>
+      <td><span style="color:${priColor[n.prioridade]||'var(--text2)'};font-size:11px;font-weight:600"><i class="fa-solid fa-circle" style="font-size:7px;margin-right:3px"></i>${n.prioridade}</span></td>
+      <td style="display:flex;gap:4px">
+        <button class="btn btn-icon btn-sm" onclick="openEditNeg(${n.id})" title="Editar"><i class="fa-solid fa-pen"></i></button>
+        ${isAdmin?`<button class="btn btn-icon btn-sm btn-danger" onclick="deleteNeg(${n.id})" title="Excluir"><i class="fa-solid fa-trash"></i></button>`:''}
+      </td>
+    </tr>`;
+  }).join(''):`<tr><td colspan="11"><div class="empty-state"><i class="fa-solid fa-handshake"></i><p>Nenhuma negociação encontrada</p></div></td></tr>`;
+}
+function openNegModal(){
+  editingNegId=null;
+  document.getElementById('neg-modal-title').textContent='Nova Negociação';
+  ['n-produto','n-valor','n-comentarios','n-dtReuniao','n-proxContato','n-previsao'].forEach(f=>{
+    const el=document.getElementById(f);if(el)el.value='';
+  });
+  document.getElementById('n-status').value='Em Negociação';
+  document.getElementById('n-prioridade').value='Alta';
+  populateNegLeadSelect();
+  populateNegCloserSelect();
+  document.getElementById('modal-neg').classList.add('open');
+}
+function openEditNeg(id){
+  const n=negociacoes.find(x=>x.id===id);if(!n)return;
+  editingNegId=id;
+  document.getElementById('neg-modal-title').textContent='Editar Negociação';
+  populateNegLeadSelect();
+  populateNegCloserSelect();
+  document.getElementById('n-lead').value=n.leadId||'';
+  document.getElementById('n-closer').value=n.closer||'';
+  document.getElementById('n-produto').value=n.produto||'';
+  document.getElementById('n-valor').value=n.valor||'';
+  document.getElementById('n-status').value=n.status||'Em Negociação';
+  document.getElementById('n-prioridade').value=n.prioridade||'Alta';
+  document.getElementById('n-dtReuniao').value=n.dtReuniao||'';
+  document.getElementById('n-proxContato').value=n.proxContato||'';
+  document.getElementById('n-previsao').value=n.previsao||'';
+  document.getElementById('n-comentarios').value=n.comentarios||'';
+  document.getElementById('modal-neg').classList.add('open');
+}
+function saveNegociacao(){
+  const leadId=parseInt(document.getElementById('n-lead').value);
+  const produto=v('n-produto').trim();
+  const valor=parseFloat(v('n-valor'))||0;
+  if(!leadId){notify('Selecione o lead.','error');return;}
+  if(!produto){notify('Informe o produto/serviço.','error');return;}
+  const lead=leads.find(l=>l.id===leadId);
+  const d={leadId,nomeLead:lead?lead.nome:'',closer:v('n-closer'),produto,valor,status:v('n-status'),prioridade:v('n-prioridade'),dtReuniao:v('n-dtReuniao'),proxContato:v('n-proxContato'),previsao:v('n-previsao'),comentarios:v('n-comentarios')};
+  if(editingNegId){
+    const i=negociacoes.findIndex(x=>x.id===editingNegId);negociacoes[i]={...negociacoes[i],...d};
+  }else{negociacoes.push({id:nextNegId++,...d});}
+  closeModal('modal-neg');renderNegociacoes();renderBi();
+  notify(editingNegId?'Negociação atualizada!':'Negociação criada!','success');
+}
+function deleteNeg(id){
+  if(!confirm('Remover esta negociação?'))return;
+  negociacoes=negociacoes.filter(n=>n.id!==id);
+  renderNegociacoes();renderBi();
+  notify('Negociação removida.','info');
+}
+
+/* ═══════════════════════════════
+   IMPORT CSV
+═══════════════════════════════ */
+function importCSV(input){
+  const file=input.files[0];if(!file)return;
+  const r=new FileReader();
+  r.onload=e=>{
+    const lines=e.target.result.split('\n').filter(l=>l.trim());
+    let added=0;
+    lines.slice(1).forEach(line=>{
+      const c=line.split(',').map(x=>x.replace(/"/g,'').trim());
+      if(c[0]){leads.push({id:nextId++,nome:c[0],oab:c[1]||'',esp:c[2]||'',tel:c[3]||'',email:c[4]||'',cidade:c[5]||'',estado:c[6]||'',social:c[7]||'',closer:c[8]||'',contato:c[9]||'',reuniao:c[10]||'',statusReuniao:c[11]||'',dtAgend:c[12]||'',dtReuniao:c[13]||'',horario:c[14]||'',status:c[15]||'Frio',obs:c[16]||'',prox:c[17]||'',data:today()});added++;}
+    });
+    document.getElementById('import-result').innerHTML=`<div style="color:var(--green);font-weight:600;margin-top:8px;padding:12px;background:var(--green-bg);border-radius:10px;border:1px solid var(--green2)"><i class="fa-solid fa-circle-check"></i> ${added} leads importados com sucesso!</div>`;
+    renderLeads();renderBi();renderFunil();
+  };
+  r.readAsText(file);
+}
+
+/* ═══════════════════════════════
+   FUNIL
+═══════════════════════════════ */
+function renderFunil(){
+  const total=leads.length||1;
+  const contatos=leads.filter(l=>l.contato==='Sim').length;
+  const reunioes=leads.filter(l=>l.reuniao==='Sim').length;
+  const quentes=leads.filter(l=>l.status==='Quente'||l.status==='Negociando').length;
+  const conv=leads.filter(l=>l.status==='Convertido').length;
+  const stages=[
+    {label:'Total Captados',count:leads.length,color:'#8B7FF5',bg:'var(--purple3)'},
+    {label:'Contato Realizado',count:contatos,color:'#4B9EF5',bg:'var(--blue-bg)'},
+    {label:'Reunião Agendada',count:reunioes,color:'#F5A623',bg:'var(--orange-bg)'},
+    {label:'Em Negociação',count:leads.filter(l=>l.status==='Negociando').length,color:'#F0C040',bg:'var(--gold-bg)'},
+    {label:'Quentes / Próx. Fechamento',count:quentes,color:'#E8514F',bg:'var(--red-bg)'},
+    {label:'Convertidos',count:conv,color:'#1FC87A',bg:'var(--green-bg)'},
+  ];
+  const max=stages[0].count||1;
+  document.getElementById('funil-vis').innerHTML=stages.map((s,i)=>{
+    const w=Math.max(30,Math.round(s.count/max*100));
+    const pct=i===0?100:stages[i-1].count?Math.round(s.count/stages[i-1].count*100):0;
+    return`<div class="funnel-stage">
+      <div class="funnel-bar" style="width:${w}%;background:${s.bg};border-left:3px solid ${s.color};color:${s.color};transition:width .5s ease">${s.label} <span style="margin-left:8px;font-size:10px;opacity:.7">${pct}%</span></div>
+      <span style="font-size:18px;font-weight:700;color:${s.color};min-width:36px">${s.count}</span>
+    </div>`;
+  }).join('');
+  const noshow=leads.filter(l=>l.statusReuniao==='No-show').length;
+  document.getElementById('funil-kpis').innerHTML=`
+    <div class="kpi-row">
+      <div class="kpi-box"><div class="kpi-val" style="color:var(--green)">${total?Math.round(conv/total*100):0}%</div><div class="kpi-lbl">Tx. Conversão</div></div>
+      <div class="kpi-box"><div class="kpi-val" style="color:var(--orange)">${reunioes?Math.round(conv/reunioes*100):0}%</div><div class="kpi-lbl">Reunião→Fechamento</div></div>
+      <div class="kpi-box"><div class="kpi-val" style="color:var(--red)">${leads.filter(l=>l.status==='Perdido').length}</div><div class="kpi-lbl">Perdidos</div></div>
+    </div>`;
+  document.getElementById('funil-velocity').innerHTML=`
+    <div>⚡ Tempo médio estimado: <b style="color:var(--purple)">18 dias</b> (frio → convertido)</div>
+    <div>📊 No-show rate: <b style="color:var(--orange)">${reunioes?Math.round(noshow/reunioes*100):0}%</b> (${noshow} no-show${noshow!==1?'s':''} de ${reunioes} reuniões)</div>
+    <div>🔥 Pipeline ativo: <b style="color:var(--cyan)">${leads.filter(l=>['Morno','Quente','Negociando'].includes(l.status)).length} leads</b></div>
+    <div>💼 Em negociação: <b style="color:var(--gold)">${leads.filter(l=>l.status==='Negociando').length} leads</b></div>`;
+}
+
+/* ═══════════════════════════════
+   BI DASHBOARD
+═══════════════════════════════ */
+function renderBi(){
+  const grid=document.getElementById('bi-grid');if(!grid)return;
+  const isAdmin=currentUser&&currentUser.role==='admin';
+  const biCloserFilter=document.getElementById('bi-closer-filter');
+  const closerFlt=biCloserFilter?biCloserFilter.value:'';
+
+  // For members: scope negociacoes to their own; for admin: filter by selector
+  let negScope=negociacoes;
+  if(!isAdmin){negScope=negociacoes.filter(n=>n.closer===currentUser.nome);}
+  else if(closerFlt){negScope=negociacoes.filter(n=>n.closer===closerFlt);}
+
+  const total=leads.length||1;
+  const conv=leads.filter(l=>l.status==='Convertido').length;
+  const negAtivas=negScope.filter(n=>n.status==='Em Negociação'||n.status==='Proposta Enviada');
+  const negFechadas=negScope.filter(n=>n.status==='Fechado');
+  const negPerdidas=negScope.filter(n=>n.status==='Perdido');
+  const totalNegAtivo=negAtivas.reduce((s,n)=>s+Number(n.valor||0),0);
+  const totalVendido=negFechadas.reduce((s,n)=>s+Number(n.valor||0),0);
+  const ticket=negFechadas.length?Math.round(totalVendido/negFechadas.length):0;
+  const pipelineAtivoLeads=leads.filter(l=>['Morno','Quente','Negociando'].includes(l.status)).length;
+
+  const espC={};leads.forEach(l=>{if(l.esp)espC[l.esp]=(espC[l.esp]||0)+1;});
+  const espTop=Object.entries(espC).sort((a,b)=>b[1]-a[1]).slice(0,6);
+  const maxEsp=espTop[0]?espTop[0][1]:1;
+  const estC={};leads.forEach(l=>{if(l.estado)estC[l.estado]=(estC[l.estado]||0)+1;});
+  const estTop=Object.entries(estC).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  const maxEst=estTop[0]?estTop[0][1]:1;
+  function heatColor(v,max){const p=v/max;if(p>0.7)return'var(--red)';if(p>0.4)return'var(--orange)';return'var(--blue)';}
+
+  const sdrC={};
+  leads.forEach(l=>{if(l.closer){if(!sdrC[l.closer])sdrC[l.closer]={leads:0,conv:0,neg:0,vendido:0};sdrC[l.closer].leads++;if(l.status==='Convertido')sdrC[l.closer].conv++; if(l.status==='Negociando')sdrC[l.closer].neg++;}});
+  negFechadas.forEach(n=>{if(n.closer){if(!sdrC[n.closer])sdrC[n.closer]={leads:0,conv:0,neg:0,vendido:0};sdrC[n.closer].vendido+=Number(n.valor||0);}});
+  const sdrRank=Object.entries(sdrC).map(([nm,d])=>({nome:nm,...d,taxa:d.leads?Math.round(d.conv/d.leads*100):0})).sort((a,b)=>b.vendido-a.vendido||b.taxa-a.taxa);
+
+  const months=['Nov','Dez','Jan','Fev','Mar','Abr','Mai'];
+  const trend=[8,14,11,18,22,19,leads.length];
+  const maxT=Math.max(...trend);
+
+  // Previsão de receita otimista: pipeline * 40%
+  const prevOptimista=pipelineAtivoLeads*0.4;
+  const prevComTaxa=total?conv/total:0;
+  const previsaoRec=pipelineAtivoLeads*prevComTaxa*(ticket||2500);
+  const metaMes=500;
+
+  grid.innerHTML=`
+  <!-- KPIs GERAIS -->
+  <div class="bi-card full">
+    <div class="bi-title"><i class="fa-solid fa-gauge-high"></i> KPIs Gerais</div>
+    <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:10px">
+      ${[
+        ['Total Leads',leads.length,'var(--purple)'],
+        ['Convertidos',conv,'var(--green)'],
+        ['Tx. Conversão',total?Math.round(conv/total*100)+'%':'—','var(--cyan)'],
+        ['Reuniões Realizadas',leads.filter(l=>l.statusReuniao==='Realizada').length,'var(--orange)'],
+        ['Em Negociação',leads.filter(l=>l.status==='Negociando').length,'var(--gold)'],
+        ['Pipeline Ativo',pipelineAtivoLeads,'var(--blue)'],
+      ].map(([l,val,c])=>`<div class="kpi-box"><div class="kpi-val" style="color:${c}">${val}</div><div class="kpi-lbl">${l}</div></div>`).join('')}
+    </div>
+  </div>
+
+  <!-- RECEITA FINANCEIRA -->
+  <div class="bi-card full" style="border-color:var(--gold);border-top:2px solid var(--gold)">
+    <div class="bi-title"><i class="fa-solid fa-sack-dollar"></i> Receita Financeira — ${isAdmin?'Visão Geral':'Minha Performance'}</div>
+    <div class="finance-row">
+      <div class="kpi-box" style="border-color:var(--gold)">
+        <i class="fa-solid fa-scale-balanced" style="color:var(--gold);font-size:20px;margin-bottom:10px"></i>
+        <div class="kpi-val money" style="color:var(--gold);font-size:18px">${fmtMoney(totalNegAtivo)}</div>
+        <div class="kpi-lbl">Total em Negociação</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:3px">${negAtivas.length} neg. ativas</div>
+      </div>
+      <div class="kpi-box" style="border-color:var(--green)">
+        <i class="fa-solid fa-circle-check" style="color:var(--green);font-size:20px;margin-bottom:10px"></i>
+        <div class="kpi-val money" style="color:var(--green);font-size:18px">${fmtMoney(totalVendido)}</div>
+        <div class="kpi-lbl">Vendas Fechadas no Mês</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:3px">${negFechadas.length} fechamento${negFechadas.length!==1?'s':''}</div>
+      </div>
+      <div class="kpi-box" style="border-color:var(--purple)">
+        <i class="fa-solid fa-receipt" style="color:var(--purple);font-size:20px;margin-bottom:10px"></i>
+        <div class="kpi-val money" style="color:var(--purple);font-size:18px">${ticket?fmtMoney(ticket):'—'}</div>
+        <div class="kpi-lbl">Ticket Médio do Mês</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:3px">baseado em fechamentos reais</div>
+      </div>
+      <div class="kpi-box" style="border-color:var(--orange)">
+        <i class="fa-solid fa-hourglass-half" style="color:var(--orange);font-size:20px;margin-bottom:10px"></i>
+        <div class="kpi-val" style="color:var(--orange);font-size:18px">${negAtivas.length}</div>
+        <div class="kpi-lbl">Negociações Pendentes</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:3px">aguardando retorno</div>
+      </div>
+      <div class="kpi-box" style="border-color:var(--red)">
+        <i class="fa-solid fa-circle-xmark" style="color:var(--red);font-size:20px;margin-bottom:10px"></i>
+        <div class="kpi-val" style="color:var(--red);font-size:18px">${negPerdidas.length}</div>
+        <div class="kpi-lbl">Negociações Perdidas</div>
+        <div style="font-size:10px;color:var(--text3);margin-top:3px">este período</div>
+      </div>
+    </div>
+    ${isAdmin&&negScope.length>0?`
+    <div style="margin-top:14px">
+      <div style="font-size:10px;font-weight:700;color:var(--text3);text-transform:uppercase;letter-spacing:.06em;margin-bottom:8px">Receita por Closer</div>
+      <div class="bar-wrap">
+        ${sdrRank.filter(s=>s.vendido>0||s.neg>0).map(s=>{
+          const maxV=Math.max(...sdrRank.map(x=>x.vendido),1);
+          return`<div class="bar-row">
+            <div class="bar-label"><i class="fa-solid fa-user-tie" style="color:var(--cyan);font-size:9px;margin-right:4px"></i>${s.nome}</div>
+            <div class="bar-track"><div class="bar-fill" style="width:${Math.round(s.vendido/maxV*100)}%;background:var(--green)"></div></div>
+            <div class="bar-val money" style="width:110px;text-align:right;color:var(--gold)">${fmtMoney(s.vendido)}</div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>`:''}
+  </div>
+
+  <!-- EVOLUÇÃO DE LEADS -->
+  <div class="bi-card">
+    <div class="bi-title"><i class="fa-solid fa-chart-line"></i> Evolução de Leads (7 meses)</div>
+    <div style="display:flex;align-items:flex-end;gap:6px;height:72px;margin-bottom:6px">
+      ${trend.map((val,i)=>`<div style="flex:1;display:flex;flex-direction:column;align-items:center;gap:3px">
+        <span style="font-size:9px;color:var(--text3)">${val}</span>
+        <div class="trend-bar${i===trend.length-1?' current':''}" style="height:${Math.max(8,Math.round(val/maxT*52))}px"></div>
+        <span style="font-size:9px;color:var(--text3)">${months[i]}</span>
+      </div>`).join('')}
+    </div>
+    <div style="font-size:11px;color:var(--text2);margin-top:10px">Meta mensal: <b style="color:var(--purple)">${metaMes}</b> leads</div>
+    <div class="progress-bar"><div class="progress-fill" style="width:${Math.min(100,Math.round(leads.length/metaMes*100))}%;background:var(--green)"></div></div>
+    <div style="font-size:10px;color:var(--text3);margin-top:4px">${Math.round(leads.length/metaMes*100)}% da meta mensal</div>
+  </div>
+
+  <!-- FUNIL POR STATUS -->
+  <div class="bi-card">
+    <div class="bi-title"><i class="fa-solid fa-filter"></i> Funil por Status</div>
+    <div class="bar-wrap">
+      ${[['Frio',leads.filter(l=>l.status==='Frio').length,'var(--blue)'],['Morno',leads.filter(l=>l.status==='Morno').length,'var(--orange)'],['Quente',leads.filter(l=>l.status==='Quente').length,'var(--red)'],['Negociando',leads.filter(l=>l.status==='Negociando').length,'var(--gold)'],['Convertido',conv,'var(--green)'],['Perdido',leads.filter(l=>l.status==='Perdido').length,'#64748B']].map(([s,c,col])=>`
+      <div class="bar-row">
+        <div class="bar-label"><span class="dot" style="background:${col};margin-right:5px"></span>${s}</div>
+        <div class="bar-track"><div class="bar-fill" style="width:${total>0?Math.round(c/total*100):0}%;background:${col}"></div></div>
+        <div class="bar-val">${c}</div>
+      </div>`).join('')}
+    </div>
+  </div>
+
+  <!-- ESPECIALIDADE -->
+  <div class="bi-card">
+    <div class="bi-title"><i class="fa-solid fa-gavel"></i> Por Especialidade</div>
+    <div class="bar-wrap">
+      ${espTop.map(([k,val])=>`<div class="bar-row"><div class="bar-label">${k}</div><div class="bar-track"><div class="bar-fill" style="width:${Math.round(val/maxEsp*100)}%;background:var(--purple)"></div></div><div class="bar-val">${val}</div></div>`).join('')}
+    </div>
+  </div>
+
+  <!-- RANKING CLOSERS -->
+  <div class="bi-card">
+    <div class="bi-title"><i class="fa-solid fa-trophy"></i> Ranking Closers</div>
+    ${sdrRank.length?sdrRank.map((s,i)=>`
+    <div class="sdr-row">
+      <div class="sdr-pos">${['🥇','🥈','🥉'][i]||i+1}</div>
+      <div class="sdr-name">${s.nome}</div>
+      <span class="sdr-badge" style="background:${i===0?'var(--gold-bg)':i===1?'var(--bg3)':'var(--bg3)'};color:${i===0?'var(--gold)':i===1?'#94A3B8':'var(--text2)'}">
+        ${s.conv}/${s.leads} • ${s.taxa}%
+      </span>
+    </div>`).join(''):'<div style="color:var(--text3);font-size:12px;padding:8px 0">Sem dados de closers.</div>'}
+  </div>
+
+  <!-- MAPA GEO -->
+  <div class="bi-card full">
+    <div class="bi-title"><i class="fa-solid fa-map-location-dot"></i> Distribuição Geográfica</div>
+    <div class="geo-grid">
+      ${estTop.map(([k,val])=>`
+      <div class="geo-cell">
+        <span style="color:var(--text2);font-weight:600;font-size:12px">${k}</span>
+        <span class="geo-val" style="color:${heatColor(val,maxEst)}">${val}</span>
+        <span style="font-size:9px;color:var(--text3)">${Math.round(val/total*100)}% do total</span>
+        <div class="progress-bar" style="margin-top:6px"><div class="progress-fill" style="width:${Math.round(val/maxEst*100)}%;background:${heatColor(val,maxEst)}"></div></div>
+      </div>`).join('')}
+    </div>
+  </div>`;
+}
+
+/* ═══════════════════════════════
+   USERS
+═══════════════════════════════ */
+function renderUsers(){
+  const grid=document.getElementById('users-grid');if(!grid)return;
+  grid.innerHTML=users.map(u=>`
+  <div class="user-card">
+    <div class="user-card-av" style="background:${u.cor}22;color:${u.cor}">${initials(u.nome)}</div>
+    <div class="user-card-info">
+      <div class="user-card-name">${u.nome}</div>
+      <div class="user-card-role">${u.email}</div>
+      <div style="margin-top:5px"><span class="badge-role ${u.role==='admin'?'badge-admin':'badge-member'}">${u.role==='admin'?'Admin':'Membro'}</span></div>
+    </div>
+    <div class="user-card-actions">
+      <button class="btn btn-icon btn-sm" onclick="openEditUser(${u.id})" title="Editar"><i class="fa-solid fa-pen"></i></button>
+      ${u.id!==1?`<button class="btn btn-icon btn-sm btn-danger" onclick="deleteUser(${u.id})" title="Remover"><i class="fa-solid fa-trash"></i></button>`:''}
+    </div>
+  </div>`).join('');
+}
+function openUserModal(){
+  editingUserId=null;
+  document.getElementById('modal-user-title').textContent='Novo Usuário';
+  ['u-nome','u-email','u-pass'].forEach(f=>document.getElementById(f).value='');
+  document.getElementById('u-role').value='member';
+  document.getElementById('modal-user').classList.add('open');
+}
+function openEditUser(id){
+  const u=users.find(x=>x.id===id);if(!u)return;
+  editingUserId=id;
+  document.getElementById('modal-user-title').textContent='Editar Usuário';
+  document.getElementById('u-nome').value=u.nome;
+  document.getElementById('u-email').value=u.email;
+  document.getElementById('u-pass').value=u.pass;
+  document.getElementById('u-role').value=u.role;
+  document.getElementById('modal-user').classList.add('open');
+}
+function saveUser(){
+  const nome=document.getElementById('u-nome').value.trim();
+  const email=document.getElementById('u-email').value.trim();
+  const pass=document.getElementById('u-pass').value;
+  const role=document.getElementById('u-role').value;
+  if(!nome||!email||!pass){notify('Preencha todos os campos.','error');return;}
+  const colors=['#8B7FF5','#1FC87A','#F5A623','#22D3EE','#E8514F','#C084FC'];
+  if(editingUserId){
+    const i=users.findIndex(x=>x.id===editingUserId);
+    users[i]={...users[i],nome,email,pass,role};
+  }else{
+    users.push({id:nextUserId++,nome,email,pass,role,cor:colors[nextUserId%colors.length]});
+  }
+  closeModal('modal-user');renderUsers();populateCloserFilter();populateNegCloserFilter();populateBiCloserFilter();
+  notify(editingUserId?'Usuário atualizado!':'Usuário criado!','success');
+}
+function deleteUser(id){
+  if(!confirm('Remover este usuário?'))return;
+  users=users.filter(u=>u.id!==id);
+  renderUsers();populateCloserFilter();populateNegCloserFilter();populateBiCloserFilter();
+  notify('Usuário removido.','info');
+}
+
+/* ═══════════════════════════════
+   NOTIFY
+═══════════════════════════════ */
+function notify(msg,type='success'){
+  const c={success:['var(--green)','fa-circle-check'],error:['var(--red)','fa-circle-exclamation'],info:['var(--blue)','fa-circle-info']};
+  const[col,ic]=c[type]||c.success;
+  const n=document.createElement('div');
+  n.className='notify';
+  n.innerHTML=`<i class="fa-solid ${ic}" style="color:${col}"></i> ${msg}`;
+  document.body.appendChild(n);
+  setTimeout(()=>n.remove(),3000);
+}
+</script>
+</body>
+</html>
